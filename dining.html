@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dining Room Designs - Interior Studio</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      background: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { font-weight: 800; font-size: 1.5rem; color: #2c3e50; }
+    .nav a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: #555;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .nav a.active-link { color: #e67e22; }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    /* Theme Switching Logic */
+    .design-switch { display: none; } /* Hide the actual radio buttons */
+
+    .theme-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 30px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      padding: 10px 20px;
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    /* Highlight Active Button */
+    #theme-elegant-dining:checked ~ .theme-buttons [for="theme-elegant-dining"],
+    #theme-contemporary-dining:checked ~ .theme-buttons [for="theme-contemporary-dining"],
+    #theme-rustic-dining:checked ~ .theme-buttons [for="theme-rustic-dining"],
+    #theme-minimal-dining:checked ~ .theme-buttons [for="theme-minimal-dining"],
+    #theme-luxury-dining:checked ~ .theme-buttons [for="theme-luxury-dining"] {
+      background: #e67e22;
+      color: white;
+      border-color: #e67e22;
+    }
+
+    /* Display Logic for Design Cards */
+    .design { display: none; animation: fadeIn 0.6s ease; }
+
+    #theme-elegant-dining:checked ~ .design-showcase [data-theme="elegant-dining"],
+    #theme-contemporary-dining:checked ~ .design-showcase [data-theme="contemporary-dining"],
+    #theme-rustic-dining:checked ~ .design-showcase [data-theme="rustic-dining"],
+    #theme-minimal-dining:checked ~ .design-showcase [data-theme="minimal-dining"],
+    #theme-luxury-dining:checked ~ .design-showcase [data-theme="luxury-dining"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Showcase Styling */
+    .design-showcase { padding: 0 5% 50px 5%; }
+    .room-preview { max-width: 900px; margin: 0 auto; }
+    
+    .design {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .design img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+    }
+    .room-info { padding: 30px; width: 100%; box-sizing: border-box; }
+    .room-info h3 { margin-top: 0; font-size: 1.8rem; color: #2c3e50; }
+    .room-info ul { padding-left: 20px; color: #666; }
+    
+    .features { display: flex; gap: 15px; margin-top: 20px; }
+    .features span {
+      background: #fdf2e9;
+      color: #e67e22;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    .footer { text-align: center; padding: 30px; background: #2c3e50; color: white; margin-top: 30px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <input type="radio" name="dining_group" id="theme-elegant-dining" class="design-switch" checked>
+  <input type="radio" name="dining_group" id="theme-contemporary-dining" class="design-switch">
+  <input type="radio" name="dining_group" id="theme-rustic-dining" class="design-switch">
+  <input type="radio" name="dining_group" id="theme-minimal-dining" class="design-switch">
+  <input type="radio" name="dining_group" id="theme-luxury-dining" class="design-switch">
+
+  <header class="topbar">
+    <div class="logo">Interior Studio</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="room-designs.html">All Rooms</a>
+      <a href="living-room.html">Living</a>
+      <a href="bedroom.html">Bedroom</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="dining.html" class="active-link">Dining</a>
+      <a href="DesignGallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Dining Room Designs</h2>
+    <p>Sophisticated spaces for gatherings.</p>
+  </section>
+
+  <div class="theme-buttons">
+    <label for="theme-elegant-dining" class="theme-btn">Elegant</label>
+    <label for="theme-contemporary-dining" class="theme-btn">Contemporary</label>
+    <label for="theme-rustic-dining" class="theme-btn">Rustic</label>
+    <label for="theme-minimal-dining" class="theme-btn">Minimal</label>
+    <label for="theme-luxury-dining" class="theme-btn">Luxury</label>
+  </div>
+
+  <section class="design-showcase">
+    <div class="room-preview">
+      
+      <div class="design" data-theme="elegant-dining">
+        <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg" alt="Elegant Dining">
+        <div class="room-info">
+          <h3>Elegant Style</h3>
+          <ul><li>Crystal chandeliers</li><li>Polished wood table</li><li>Velvet chairs</li></ul>
+          <div class="features"><span>Budget: ₹4-6 Lakh</span><span>Time: 5-7 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="contemporary-dining">
+        <img src="https://images.pexels.com/photos/3184294/pexels-photo-3184294.jpeg" alt="Contemporary Dining">
+        <div class="room-info">
+          <h3>Contemporary Style</h3>
+          <ul><li>Glass table</li><li>Metal accents</li><li>Geometric patterns</li></ul>
+          <div class="features"><span>Budget: ₹5-7 Lakh</span><span>Time: 6-8 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="rustic-dining">
+        <img src="https://images.pexels.com/photos/3184409/pexels-photo-3184409.jpeg" alt="Rustic Dining">
+        <div class="room-info">
+          <h3>Rustic Style</h3>
+          <ul><li>Wooden table</li><li>Stone elements</li><li>Warm lighting</li></ul>
+          <div class="features"><span>Budget: ₹3-5 Lakh</span><span>Time: 4-6 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="minimal-dining">
+        <img src="https://images.pexels.com/photos/3184295/pexels-photo-3184295.jpeg" alt="Minimal Dining">
+        <div class="room-info">
+          <h3>Minimal Style</h3>
+          <ul><li>Simple design</li><li>Neutral colors</li><li>Functional layout</li></ul>
+          <div class="features"><span>Budget: ₹2-4 Lakh</span><span>Time: 3-5 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="luxury-dining">
+        <img src="https://images.pexels.com/photos/3184410/pexels-photo-3184410.jpeg" alt="Luxury Dining">
+        <div class="room-info">
+          <h3>Luxury Style</h3>
+          <ul><li>Marble table</li><li>Gilded accents</li><li>Plush seating</li></ul>
+          <div class="features"><span>Budget: ₹6-10 Lakh</span><span>Time: 7-10 weeks</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Interior Studio. All rights reserved.</p>
+  </footer>
+</body>
+</html>

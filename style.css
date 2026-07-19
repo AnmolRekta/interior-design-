@@ -1,0 +1,547 @@
+@import "tailwindcss";
+
+/* =========================================
+   1. GLOBAL STYLES
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f7f6;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================================
+   2. NAVBAR
+   ========================================= */
+.topbar {
+  background: white;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: #2c3e50;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.nav a {
+  font-weight: 600;
+  color: #555;
+  transition: 0.3s;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .nav a {
+    margin: 5px;
+    font-size: 0.9rem;
+  }
+}
+
+.nav a:hover, .nav a.active {
+  color: #e67e22;
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ecf0f1;
+  margin-bottom: 30px;
+}
+
+.hero h1, .hero h2 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 480px) {
+  .hero h1, .hero h2 {
+    font-size: 2rem;
+  }
+  
+  .hero {
+    padding: 40px 15px;
+  }
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+}
+
+/* =========================================
+   4. THEME BUTTONS (TABS)
+   ========================================= */
+.theme-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  padding: 0 20px;
+}
+
+.theme-btn {
+  padding: 10px 25px;
+  background: white;
+  border: 1px solid #bdc3c7;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .theme-btn {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+.theme-btn:hover {
+  border-color: #2c3e50;
+  color: #2c3e50;
+}
+
+.theme-btn.active {
+  background: #2c3e50;
+  color: white;
+  border-color: #2c3e50;
+}
+
+/* =========================================
+   5. DESIGN CARDS
+   ========================================= */
+.room-preview {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.design {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.5s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.design:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+@media (min-width: 768px) {
+  .design {
+    flex-direction: row;
+    min-height: 400px;
+  }
+  .design img {
+    width: 55%;
+    height: auto;
+    object-fit: cover;
+  }
+  .room-info {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.design img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.room-info {
+  padding: 40px;
+}
+
+@media (max-width: 480px) {
+  .room-info {
+    padding: 25px;
+  }
+  
+  .room-info h3 {
+    font-size: 1.5rem;
+  }
+}
+
+.room-info h3 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.room-info ul {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.room-info li {
+  margin-bottom: 10px;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+}
+
+.room-info li::before {
+  content: "•";
+  color: #e67e22;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.features {
+  display: flex;
+  gap: 15px;
+  font-weight: bold;
+  color: #666;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.features span {
+  background: #f0f0f0;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+/* =========================================
+   6. CARDS & GRID
+   ========================================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  padding-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-btn {
+  color: #e67e22;
+  font-weight: bold;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+/* =========================================
+   7. GALLERY
+   ========================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+}
+
+.gallery-item img {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+/* =========================================
+   8. FORMS
+   ========================================= */
+.feedback-section, .contact-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feedback-container, .contact-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+.feedback-form, .contact-form-container form {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ecf0f1;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #e67e22;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover {
+  background: #d35400;
+}
+
+/* Star Rating */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 2rem;
+  color: #ddd;
+  cursor: pointer;
+  margin: 0 2px;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #f1c40f;
+}
+
+/* =========================================
+   9. CONTACT INFO
+   ========================================= */
+   .page-header{
+    flex:1;
+    text-align: center;
+    text-decoration: underline;
+    color:  rgb(0, 234, 255) ;
+   }
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-info h3 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.contact-info p {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.info-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.info-item i {
+  color: #e67e22;
+  font-size: 1.2rem;
+  margin-top: 5px;
+}
+
+.info-item h4 {
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.contact-form-container {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* =========================================
+   10. FOOTER & CTA
+   ========================================= */
+.cta {
+  text-align: center;
+  margin-top: 50px;
+  background: #2c3e50;
+  color: white;
+  padding: 60px 20px;
+}
+
+.cta-btn {
+  background: #e67e22;
+  color: white;
+  padding: 15px 40px;
+  border-radius: 30px;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 20px;
+  transition: background 0.3s;
+}
+
+.cta-btn:hover {
+  background: #d35400;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #2c3e50;
+  color: white;
+  margin-top: 50px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

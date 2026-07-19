@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interior Studio - Home</title>
+  <style>
+    /* Internal CSS */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navigation / Header */
+    .topbar {
+      background: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #2c3e50;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-left: 20px;
+      transition: color 0.3s;
+    }
+
+    .nav a:hover {
+      color: #e67e22;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-btn {
+      background-color: #e67e22;
+      color: white;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 60px 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /* Carousel Specific Styles */
+    .carousel-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .carousel-btn {
+      background-color: #e67e22;
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      position: absolute;
+      z-index: 10;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: background-color 0.3s;
+    }
+
+    .carousel-btn:hover {
+      background-color: #d67118;
+    }
+
+    .carousel-btn.left {
+      left: -15px;
+    }
+
+    .carousel-btn.right {
+      right: -15px;
+    }
+
+    .cards-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      gap: 30px;
+      padding: 20px 10px;
+      width: 100%;
+      /* Hide scrollbar */
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+
+    .cards-carousel::-webkit-scrollbar {
+      display: none; /* Chrome, Safari and Opera */
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+      /* Responsive Sizing for Carousel */
+      flex: 0 0 calc(33.333% - 20px); 
+      scroll-snap-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      margin-top: 0;
+    }
+
+    .card-btn {
+      color: #e67e22;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 15px;
+    }
+
+    /* CTA / Contact Section */
+    .cta {
+      text-align: center;
+      padding: 80px 20px;
+      background-color: #2c3e50;
+      color: white;
+    }
+
+    .feedback-btn {
+      border: 2px solid #e67e22;
+      color: #e67e22;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .feedback-btn:hover {
+      background-color: #e67e22;
+      color: white;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      background: #1a252f;
+      color: #bdc3c7;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 900px) {
+      .card {
+        flex: 0 0 calc(50% - 15px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        flex: 0 0 100%;
+      }
+      .carousel-btn.left {
+        left: 5px;
+      }
+      .carousel-btn.right {
+        right: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">Interior Studio</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="bedroom.html">Bedroom</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="dining.html">Dining</a>
+      <a href="office.html">Office</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Design Your Space</h1>
+        <p>Choose your style and create beautiful interiors</p>
+        <a href="#services" class="cta-btn">Explore Services</a>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-title">
+        <h2>Our Services</h2>
+      </div>
+      
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="scrollCarousel(-1)">&#10094;</button>
+        
+        <div class="cards-carousel" id="cardsCarousel">
+          
+          <div class="card">
+            <img src="https://images.pexels.com/photos/1571459/pexels-photo-1571459.jpeg" alt="Living" />
+            <div class="card-content">
+              <h3>Modern Living Room</h3>
+              <p>Clean lines and stylish furniture</p>
+              <a href="living-room.html" class="card-btn">View Designs →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.pexels.com/photos/245208/pexels-photo-245208.jpeg" alt="Bedroom" />
+            <div class="card-content">
+              <h3>Cozy Bedroom</h3>
+              <p>Relaxing colors and comfort</p>
+              <a href="bedroom.html" class="card-btn">View Designs →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg" alt="Kitchen" />
+            <div class="card-content">
+              <h3>Modern Kitchen</h3>
+              <p>Functional and sleek</p>
+              <a href="kitchen.html" class="card-btn">View Designs →</a>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg" alt="Kitchen" />
+            <div class="card-content">
+              <h3>Modern Kitchen</h3>
+              <p>Functional and sleek</p>
+              <a href="kitchen.html" class="card-btn">View Designs →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg" alt="Dining" />
+            <div class="card-content">
+              <h3>Elegant Dining</h3>
+              <p>Perfect for entertaining</p>
+              <a href="dining.html" class="card-btn">View Designs →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.pexels.com/photos/1957477/pexels-photo-1957477.jpeg" alt="Office" />
+            <div class="card-content">
+              <h3>Home Office</h3>
+              <p>Productive and inspiring spaces</p>
+              <a href="office.html" class="card-btn">View Designs →</a>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-btn right" onclick="scrollCarousel(1)">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <h2>Ready to Start?</h2>
+      <p>Get in touch for a free consultation</p>
+      <a href="feedback.html" class="feedback-btn">Leave Feedback</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 Interior Studio. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript for Carousel Functionality -->
+  <script>
+    function scrollCarousel(direction) {
+      const carousel = document.getElementById('cardsCarousel');
+      const scrollAmount = carousel.clientWidth; // Scrolls by the width of the visible container
+      
+      if (direction === -1) {
+        carousel.scrollLeft -= scrollAmount;
+      } else {
+        carousel.scrollLeft += scrollAmount;
+      }
+    }
+  </script>
+</body>
+</html>

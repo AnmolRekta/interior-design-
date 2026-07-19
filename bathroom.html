@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bathroom Designs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <input type="radio" name="bath_group" id="theme-modern-bath" class="design-switch" checked>
+  <input type="radio" name="bath_group" id="theme-spa-bath" class="design-switch">
+  <input type="radio" name="bath_group" id="theme-minimal-bath" class="design-switch">
+
+  <header class="topbar">
+    <div class="logo">Interior Studio</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="room-designs.html">All Rooms</a>
+      <a href="living-room.html">Living</a>
+      <a href="bedroom.html">Bedroom</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="dining.html">Dining</a>
+      <a href="office.html">Office</a>
+      <a href="DesignGallery.html">Gallery</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Bathroom Designs</h2>
+    <p>Relaxing and functional personal spaces.</p>
+  </section>
+
+  <div class="theme-buttons">
+    <label for="theme-modern-bath" class="theme-btn">Modern</label>
+    <label for="theme-spa-bath" class="theme-btn">Spa Luxury</label>
+    <label for="theme-minimal-bath" class="theme-btn">Minimal</label>
+  </div>
+
+  <section class="design-showcase">
+    <div class="room-preview">
+      <div class="design" data-theme="modern-bath">
+        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" alt="Modern Bathroom">
+        <div class="room-info">
+          <h3>Modern Style</h3>
+          <ul><li>Floating vanity</li><li>Glass shower enclosure</li><li>Geometric tiles</li></ul>
+          <div class="features"><span>Budget: ₹2-4 Lakh</span><span>Time: 3-5 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="spa-bath">
+        <img src="https://images.pexels.com/photos/1457847/pexels-photo-1457847.jpeg" alt="Spa Luxury Bathroom">
+        <div class="room-info">
+          <h3>Spa Luxury Style</h3>
+          <ul><li>Freestanding tub</li><li>Rain shower</li><li>Natural stone finishes</li></ul>
+          <div class="features"><span>Budget: ₹4-7 Lakh</span><span>Time: 5-8 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="minimal-bath">
+        <img src="https://images.pexels.com/photos/2112651/pexels-photo-2112651.jpeg" alt="Minimal Bathroom">
+        <div class="room-info">
+          <h3>Minimal Style</h3>
+          <ul><li>White palette</li><li>Hidden storage</li><li>Simple fixtures</li></ul>
+          <div class="features"><span>Budget: ₹1.8-3.5 Lakh</span><span>Time: 3-5 weeks</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Interior Studio. All rights reserved.</p>
+  </footer>
+</body>
+</html>

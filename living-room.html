@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living Room Designs</title>
+  <style>
+    /* Internal CSS */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f4f7f6;
+      color: #333;
+    }
+
+    .topbar {
+      background: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo { font-weight: 800; font-size: 1.5rem; color: #2c3e50; }
+
+    .nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #555;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .nav a.active-link { color: #e67e22; }
+
+    .hero { text-align: center; padding: 60px 20px; background: #ecf0f1; }
+
+    /* Logic to hide radio buttons and all design divs by default */
+    .design-switch { display: none; }
+    .design { display: none; animation: fadeIn 0.5s ease; }
+
+    /* THEME SWITCHING LOGIC */
+    #theme-modern-living:checked ~ .design-showcase [data-theme="modern-living"],
+    #theme-scandinavian:checked ~ .design-showcase [data-theme="scandinavian"],
+    #theme-bohemian:checked ~ .design-showcase [data-theme="bohemian"],
+    #theme-industrial:checked ~ .design-showcase [data-theme="industrial"],
+    #theme-minimal-living:checked ~ .design-showcase [data-theme="minimal-living"] {
+      display: grid;
+    }
+
+    /* Style for the Label Buttons */
+    .theme-buttons { display: flex; justify-content: center; gap: 10px; padding: 30px; flex-wrap: wrap; }
+    .theme-btn {
+      padding: 10px 25px;
+      background: white;
+      border: 1px solid #bdc3c7;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    /* Highlight Active Button */
+    #theme-modern-living:checked ~ .theme-buttons [for="theme-modern-living"],
+    #theme-scandinavian:checked ~ .theme-buttons [for="theme-scandinavian"],
+    #theme-bohemian:checked ~ .theme-buttons [for="theme-bohemian"],
+    #theme-industrial:checked ~ .theme-buttons [for="theme-industrial"],
+    #theme-minimal-living:checked ~ .theme-buttons [for="theme-minimal-living"] {
+      background: #2c3e50;
+      color: white;
+      border-color: #2c3e50;
+    }
+
+    /* Design Card Layout */
+    .design {
+      background: white;
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .design img { width: 100%; height: 400px; object-fit: cover; }
+    .room-info { padding: 40px; }
+    .room-info h3 { margin-top: 0; color: #2c3e50; font-size: 1.8rem; }
+    .room-info ul { padding-left: 20px; color: #666; }
+    .features { display: flex; gap: 10px; margin-top: 20px; }
+    .features span { background: #f0f0f0; padding: 8px 15px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; }
+
+    .footer { text-align: center; padding: 30px; background: #2c3e50; color: white; margin-top: 50px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) { .design { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <input type="radio" name="living_group" id="theme-modern-living" class="design-switch" checked>
+  <input type="radio" name="living_group" id="theme-scandinavian" class="design-switch">
+  <input type="radio" name="living_group" id="theme-bohemian" class="design-switch">
+  <input type="radio" name="living_group" id="theme-industrial" class="design-switch">
+  <input type="radio" name="living_group" id="theme-minimal-living" class="design-switch">
+
+  <header class="topbar">
+    <div class="logo">Interior Studio</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="room-designs.html">All Rooms</a>
+      <a href="living-room.html" class="active-link">Living</a>
+      <a href="bedroom.html">Bedroom</a>
+      <a href="kitchen.html">Kitchen</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Living Room Designs</h2>
+    <p>Comfortable and stylish gathering spaces.</p>
+  </section>
+
+  <div class="theme-buttons">
+    <label for="theme-modern-living" class="theme-btn">Modern</label>
+    <label for="theme-scandinavian" class="theme-btn">Scandinavian</label>
+    <label for="theme-bohemian" class="theme-btn">Bohemian</label>
+    <label for="theme-industrial" class="theme-btn">Industrial</label>
+    <label for="theme-minimal-living" class="theme-btn">Minimal</label>
+  </div>
+
+  <section class="design-showcase">
+    <div class="room-preview">
+      
+      <div class="design" data-theme="modern-living">
+        <img src="https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg" alt="Modern">
+        <div class="room-info">
+          <h3>Modern Style</h3>
+          <ul><li>Sleek furniture</li><li>Neutral palette</li><li>Smart lighting</li></ul>
+          <div class="features"><span>Budget: ₹4-7 Lakh</span><span>Time: 5-8 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="scandinavian">
+        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg" alt="Scandinavian">
+        <div class="room-info">
+          <h3>Scandinavian Style</h3>
+          <ul><li>Light wood textures</li><li>Minimalist decor</li><li>Natural sunlight</li></ul>
+          <div class="features"><span>Budget: ₹3-5 Lakh</span><span>Time: 4-6 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="bohemian">
+        <img src="https://images.pexels.com/photos/1571459/pexels-photo-1571459.jpeg" alt="Bohemian">
+        <div class="room-info">
+          <h3>Bohemian Style</h3>
+          <ul><li>Textured rugs</li><li>Indoor plant oasis</li><li>Eclectic art</li></ul>
+          <div class="features"><span>Budget: ₹2-4 Lakh</span><span>Time: 3-5 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="industrial">
+        <img src="https://images.pexels.com/photos/220444/pexels-photo-220444.jpeg" alt="Industrial">
+        <div class="room-info">
+          <h3>Industrial Style</h3>
+          <ul><li>Exposed brickwork</li><li>Metal accents</li><li>Open ceilings</li></ul>
+          <div class="features"><span>Budget: ₹5-8 Lakh</span><span>Time: 6-9 weeks</span></div>
+        </div>
+      </div>
+
+      <div class="design" data-theme="minimal-living">
+        <img src="https://images.pexels.com/photos/1571453/pexels-photo-1571453.jpeg" alt="Minimal">
+        <div class="room-info">
+          <h3>Minimal Style</h3>
+          <ul><li>Monochrome colors</li><li>Hidden storage</li><li>Maximum space</li></ul>
+          <div class="features"><span>Budget: ₹2-3 Lakh</span><span>Time: 3-5 weeks</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Interior Studio. All rights reserved.</p>
+  </footer>
+</body>
+</html>
